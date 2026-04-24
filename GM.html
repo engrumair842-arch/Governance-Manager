@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Governance Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --blue: #1A4B8C; --mid: #2E75B6;
+    --accent: #00C2CB; --light: #F0F6FF; --white: #FFFFFF;
+    --gray: #6B7A90; --border: #D0DFF0;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: #EBF2FA; color: #1A2A3A; min-height: 100vh; padding: 40px 20px; }
+  .page { max-width: 860px; margin: 0 auto; animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .header { background: var(--navy); border-radius: 16px 16px 0 0; padding: 44px 48px 36px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0,194,203,.18) 0%, transparent 70%); }
+  .header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--mid)); }
+  .tag { display: inline-block; background: rgba(0,194,203,.15); color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,194,203,.3); margin-bottom: 16px; }
+  .job-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; color: var(--white); line-height: 1.15; }
+  .meta-bar { background: var(--blue); padding: 18px 48px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .meta-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: rgba(255,255,255,.75); }
+  .meta-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .meta-item strong { color: var(--white); font-weight: 500; }
+  .body { background: var(--white); padding: 44px 48px; display: grid; gap: 36px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .summary-text { font-size: 15px; line-height: 1.8; color: #2A3A4A; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .info-card { background: var(--light); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+  .info-card .label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .info-card .value { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+  .resp-group { margin-bottom: 24px; }
+  .resp-group:last-child { margin-bottom: 0; }
+  .group-title { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); background: var(--light); border-left: 3px solid var(--accent); padding: 7px 12px; border-radius: 0 6px 6px 0; margin-bottom: 12px; }
+  .resp-list, .qual-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .resp-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .resp-list li::before { content: ''; width: 7px; height: 7px; min-width: 7px; border-radius: 2px; background: var(--accent); margin-top: 7px; }
+  .qual-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .qual-list li::before { content: '✓'; color: var(--mid); font-weight: 700; font-size: 13px; margin-top: 2px; min-width: 16px; }
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill { background: var(--light); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: var(--blue); transition: background .2s, border-color .2s; cursor: default; }
+  .skill-pill:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+  .footer { background: var(--navy); border-radius: 0 0 16px 16px; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
+  .footer .f-left, .footer .f-right { font-size: 12px; color: rgba(255,255,255,.45); }
+  .footer strong { color: rgba(255,255,255,.75); }
+  @media (max-width: 600px) { .header, .body, .meta-bar, .footer { padding-left: 24px; padding-right: 24px; } .job-title { font-size: 26px; } .info-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="tag">Risk &amp; Governance</div>
+    <h1 class="job-title">Governance Manager</h1>
+  </div>
+
+  <div class="meta-bar">
+    <div class="meta-item"><span class="dot"></span><strong>Department:</strong>&nbsp; PMO – Risk &amp; Governance</div>
+    <div class="meta-item"><span class="dot"></span><strong>Employment:</strong>&nbsp; Full-Time</div>
+    <div class="meta-item"><span class="dot"></span><strong>Experience:</strong>&nbsp; 8+ Years</div>
+    <div class="meta-item"><span class="dot"></span><strong>Certifications:</strong>&nbsp; PMP Required · PgMP or AACE a Strong Plus</div>
+  </div>
+
+  <div class="body">
+
+    <div>
+      <div class="section-label">Position Summary</div>
+      <p class="summary-text">
+        The Governance Manager is a senior PMO enablement role within the organization's hyperscale PMO, serving as the organization's process owner and standards authority for project management methodology, governance frameworks, compliance, and PM discipline training. Reporting to the VP of Program Management and working in close partnership with the Program Director and Portfolio Manager, this role is responsible for designing, implementing, maintaining, and continuously improving the governance infrastructure that enables consistent, high-quality, and accountable delivery across all hyperscale fiber programs. The Governance Manager does not manage program delivery directly — instead, this role ensures that every Program Manager, Project Manager, and project controls professional across the organization's hyperscale PMO operates within a clearly defined, well-documented, and actively enforced governance framework covering project initiation, planning, execution, change control, risk management, quality assurance, and closeout. This role also owns the organization's PM methodology training program and leads PM maturity assessments to identify capability gaps and drive continuous improvement across the hyperscale delivery organization.
+      </p>
+    </div>
+
+    <div>
+      <div class="section-label">Position Details</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Location</div>
+          <div class="value">Corporate HQ / Hybrid · Periodic Field Site Visits Required</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Certifications Required</div>
+          <div class="value">PMP Required · PgMP, AACE, or Six Sigma Black Belt a Strong Plus</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Minimum Experience</div>
+          <div class="value">8+ years PMO, Governance, or Program Management · 3+ years Hyperscale, Telecom, or Critical Infrastructure</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Education</div>
+          <div class="value">Bachelor's in Construction Management, Civil Engineering, or Project Management · Business Administration Accepted · Master's Preferred</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Key Responsibilities</div>
+
+      <div class="resp-group">
+        <div class="group-title">PMO Governance Framework Design &amp; Ownership</div>
+        <ul class="resp-list">
+          <li>Design, own, and continuously improve the organization's hyperscale PMO governance framework — defining the policies, standards, processes, stage-gate review criteria, approval thresholds, decision-making hierarchies, escalation paths, and compliance checkpoints that govern the full lifecycle of all hyperscale fiber programs from initiation through closeout</li>
+          <li>Establish and maintain a comprehensive PMO process repository — documenting all governance policies, project management procedures, standard operating procedures (SOPs), playbooks, templates, and forms used across the organization's hyperscale PMO, and ensuring all materials are current, version-controlled, and accessible to the full project delivery team</li>
+          <li>Define and enforce the organization's project initiation standards — including project charter requirements, scope definition protocols, stakeholder identification procedures, and stage-gate entry criteria that must be satisfied before any hyperscale program or project is formally authorized to proceed</li>
+          <li>Develop and maintain the organization's change control governance framework — defining the change request process, impact assessment requirements, approval authority levels, baseline modification procedures, and change log standards that apply across all hyperscale programs</li>
+          <li>Establish risk management governance standards — defining the organization's risk identification, assessment, categorization, escalation, and mitigation documentation requirements at both the project and program level, and ensuring all program teams apply these standards consistently across the portfolio</li>
+          <li>Define and maintain the organization's project closeout governance requirements — including documentation completion standards, client acceptance criteria, lessons learned capture requirements, financial closeout procedures, and PMO sign-off checklists that must be completed before any hyperscale program or project is formally closed</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Methodology Standards &amp; Playbook Development</div>
+        <ul class="resp-list">
+          <li>Develop, maintain, and continuously refine the organization's hyperscale PMO delivery methodology — integrating PMI PMBOK best practices with the organization's operational experience in bulk fiber splicing, ISP/OSP installation, OTDR testing, and data center interconnect delivery to produce a practical, field-tested methodology tailored to hyperscale fiber program environments</li>
+          <li>Build and maintain comprehensive project management playbooks for each major delivery phase — covering pre-construction planning, mobilization, fiber installation, splicing and testing, punch list management, client acceptance, and formal project closeout — ensuring every playbook includes step-by-step process guidance, standard templates, quality checklists, and role-specific responsibility assignments</li>
+          <li>Define and maintain the organization's standard project management template library — including project charters, scope statements, communication plans, RACI matrices, risk registers, change order logs, meeting minute templates, daily field report formats, weekly status report templates, and project closeout packages — ensuring all templates are standardized, current, and actively used across the hyperscale PMO</li>
+          <li>Establish quality benchmarks and delivery standards for each major project deliverable type — defining what "done" looks like for fiber installation, splicing, OTDR testing, as-built documentation, and client turnover packages across the organization's hyperscale programs</li>
+          <li>Evaluate and integrate emerging project management best practices, PMI standards updates, and hyperscale industry innovations into the organization's PMO methodology on an ongoing basis — ensuring the organization's governance framework remains current, competitive, and aligned with industry-leading delivery standards</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Compliance Monitoring &amp; Governance Audits</div>
+        <ul class="resp-list">
+          <li>Design and execute a structured PMO compliance monitoring program — conducting periodic governance audits across all active hyperscale programs to assess adherence to the organization's project management standards, documentation requirements, change control procedures, risk management protocols, and reporting standards</li>
+          <li>Develop and maintain a PMO compliance scorecard — measuring each program's adherence to the organization's governance standards across key compliance indicators including on-time reporting, template usage, change log currency, risk register maintenance, and stage-gate completion, and reporting compliance results to the VP of Program Management on a regular basis</li>
+          <li>Identify and address governance gaps — working directly with Program Managers and Project Managers to resolve compliance deficiencies, provide targeted coaching on correct procedure application, and escalate persistent or systemic non-compliance to the VP of Program Management for resolution</li>
+          <li>Conduct formal lessons learned reviews at the conclusion of each major hyperscale program — facilitating structured post-project analysis sessions, capturing delivery insights, and translating findings into governance improvements, playbook updates, and training enhancements that strengthen future program delivery</li>
+          <li>Monitor compliance with contractual project management requirements at the program level — reviewing client contract PM provisions, reporting obligations, and governance commitments, and ensuring the organization's internal governance standards are aligned with and satisfy all client-imposed project management requirements across active hyperscale accounts</li>
+          <li>Support internal audit, client audit, and third-party governance review activities — preparing governance documentation, compiling compliance evidence, and coordinating PMO team responses to audit findings in a timely and organized manner</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">PM Discipline Training &amp; Maturity Development</div>
+        <ul class="resp-list">
+          <li>Design and deliver the organization's hyperscale PMO training program — developing and maintaining a structured PM discipline curriculum that covers the organization's governance framework, delivery methodology, standard templates, scheduling tools, cost tracking procedures, risk management requirements, safety documentation standards, and client reporting protocols for all PMO roles from Project Coordinator through Program Manager</li>
+          <li>Develop role-specific onboarding training packages for each PMO position — ensuring every new hire across the hyperscale PMO receives structured, role-appropriate training on the organization's governance standards, tool requirements, and delivery expectations within their first 30 days</li>
+          <li>Lead periodic PM maturity assessments across the organization's hyperscale PMO — evaluating team-wide proficiency against PMI PMBOK competency standards, identifying individual and organizational capability gaps, and developing targeted improvement plans to progressively advance the organization's PM delivery maturity</li>
+          <li>Facilitate ongoing PM discipline workshops, lunch-and-learn sessions, and governance refresher training for the hyperscale PMO team — covering topics including schedule management best practices, risk identification techniques, change control procedures, quality documentation standards, and lessons learned application</li>
+          <li>Support team members pursuing PMP, CAPM, PgMP, or other PMI certifications — providing study guidance, exam preparation resources, and coordination with the organization's HR team on certification reimbursement programs</li>
+          <li>Build and maintain a PMO knowledge management repository — capturing lessons learned, delivery case studies, process improvement outcomes, and governance best practices in a structured, searchable format that is accessible to all members of the organization's hyperscale PMO</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Tooling, Automation &amp; Process Optimization</div>
+        <ul class="resp-list">
+          <li>Evaluate, recommend, and oversee the implementation of PMO tools, project management platforms, and reporting automation solutions that improve governance compliance, reduce administrative burden on project teams, and increase the quality and consistency of PMO deliverables across the hyperscale portfolio</li>
+          <li>Lead the configuration and ongoing administration of the organization's PPM tool environment — ensuring scheduling platforms (Primavera P6, MS Project), document management systems, reporting dashboards, and collaboration tools are correctly configured to support the organization's governance standards and data collection requirements</li>
+          <li>Identify and implement process automation opportunities across the hyperscale PMO — including automated reporting workflows, template pre-population, stage-gate notification systems, and compliance reminder mechanisms that reduce manual effort and improve governance adherence across the project delivery team</li>
+          <li>Lead continuous improvement initiatives across the PMO governance function — analyzing compliance audit results, lessons learned data, and team feedback to identify systemic process weaknesses and implement targeted governance improvements that measurably increase delivery consistency and project success rates</li>
+          <li>Benchmark the organization's PMO governance framework against industry-leading hyperscale data center delivery organizations and PMI's OPM3 organizational project management maturity model — identifying improvement opportunities and developing a multi-year PMO maturity roadmap for review and approval by the VP of Program Management</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Stakeholder Engagement &amp; Cross-Functional Collaboration</div>
+        <ul class="resp-list">
+          <li>Serve as the PMO's internal governance advisor — providing expert guidance to Program Managers, Project Managers, and project controls professionals on the correct application of the organization's governance standards, change control procedures, risk management requirements, and documentation protocols across all active hyperscale programs</li>
+          <li>Partner with the Portfolio Manager to ensure portfolio-level governance requirements are reflected in program-level policies — aligning demand management, resource governance, and reporting standards across the full hyperscale portfolio under the direction of the VP of Program Management</li>
+          <li>Collaborate with the organization's commercial and contracts team to review client contract PM requirements — ensuring the organization's internal governance standards are designed to satisfy or exceed client-imposed project management, reporting, and documentation obligations across all hyperscale accounts</li>
+          <li>Partner with the organization's HR, talent acquisition, and legal teams on PMO governance matters — including role definition standards, certification requirements, PMO policy alignment with the organization's employee handbook, and compliance with applicable US labor and employment regulations</li>
+          <li>Present governance compliance results, methodology update proposals, PM maturity assessment findings, and training program status reports to the VP of Program Management and Program Director on a regular basis — providing clear, data-driven governance insights and actionable improvement recommendations</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="section-label">Qualifications &amp; Requirements</div>
+      <ul class="qual-list">
+        <li>Must be authorized to work in the United States without current or future visa sponsorship; The organization participates in E-Verify</li>
+        <li>Bachelor's degree in Construction Management, Civil Engineering, or Project Management required; Business Administration accepted with directly relevant PMO governance experience; Master's degree in Project Management or Business Administration strongly preferred</li>
+        <li>8+ years of progressive PMO, governance, or program management experience — with demonstrated expertise in PMO framework design, methodology development, governance compliance monitoring, and PM training program delivery</li>
+        <li>3+ years of direct experience supporting hyperscale data center delivery, telecom infrastructure programs, or mission-critical construction environments in the United States</li>
+        <li>PMP certification required; PgMP, Six Sigma Black Belt, AACE, or PMI OPM3 Assessor credentials are a strong plus</li>
+        <li>Deep knowledge of PMI PMBOK governance standards, project management process groups, knowledge areas, and best practices — with demonstrated ability to translate PMBOK principles into practical, field-applicable governance frameworks for large-scale infrastructure delivery organizations</li>
+        <li>Proven experience developing and maintaining PMO process repositories, playbook libraries, standard template sets, and governance compliance programs across complex, multi-program delivery environments</li>
+        <li>Strong working knowledge of the organization's core hyperscale fiber delivery environment — including bulk fiber splicing, OSP/ISP installation workflows, OTDR testing phases, and data center interconnect delivery sequences — sufficient to develop governance frameworks and playbooks that are technically accurate and operationally practical</li>
+        <li>Experience designing and delivering PM discipline training programs — including role-specific onboarding curricula, governance refresher training, and PM maturity assessment frameworks aligned to PMI competency standards</li>
+        <li>Proficiency in PPM tools including Oracle Primavera P6 and MS Project; experience with document management platforms, reporting dashboards, and PMO process automation tools</li>
+        <li>Exceptional written communication skills — demonstrated ability to produce clear, well-structured governance policies, process documentation, playbooks, training materials, and executive-level compliance reports</li>
+        <li>Strong interpersonal and influencing skills — demonstrated ability to gain buy-in for governance standards from senior Program Managers and Program Directors without direct line authority, and to address non-compliance constructively and effectively</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-label">Core Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-pill">PMO Governance Framework Design</span>
+        <span class="skill-pill">PM Methodology Development</span>
+        <span class="skill-pill">Playbook &amp; SOP Development</span>
+        <span class="skill-pill">Compliance Monitoring &amp; Auditing</span>
+        <span class="skill-pill">Stage-Gate Process Design</span>
+        <span class="skill-pill">Change Control Governance</span>
+        <span class="skill-pill">Risk Management Standards</span>
+        <span class="skill-pill">PM Training Program Design</span>
+        <span class="skill-pill">PM Maturity Assessment (OPM3)</span>
+        <span class="skill-pill">PMI PMBOK Standards</span>
+        <span class="skill-pill">Template Library Management</span>
+        <span class="skill-pill">Knowledge Management</span>
+        <span class="skill-pill">Process Automation</span>
+        <span class="skill-pill">Oracle Primavera P6</span>
+        <span class="skill-pill">Lessons Learned Facilitation</span>
+        <span class="skill-pill">Stakeholder Engagement</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="f-left">Hyperscale PMO &nbsp;·&nbsp; <strong>Job Description #12 of 18</strong></div>
+    <div class="f-right">April 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
